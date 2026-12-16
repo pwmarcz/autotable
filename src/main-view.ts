@@ -206,8 +206,11 @@ export class MainView {
         renderWidth = Math.floor(this.width);
         renderHeight = Math.floor(this.width / RATIO);
       }
-      renderWidth -= renderWidth % 2;
-      renderHeight -= renderHeight % 2;
+
+      // Support devicePixelRatio such as 1.25 or 1.5 without fractional
+      // pixel issues
+      renderWidth -= renderWidth % 4;
+      renderHeight -= renderHeight % 4;
 
       const pixelRatio = Math.min(window.devicePixelRatio, 3);
 
